@@ -1,0 +1,111 @@
+  /* As if we fix the width of the video1 and video2 then they will not adjust to the screen size as we 
+        used grid so we need to set the width of thumbnail,video preview to auto that is 100% [which means 100% to the ::-webkit-textfield-decoration-container
+        space of its external div] Because the img have a property to set into its container space fully[image ela unte ala ]
+        If we fix width  then that is fix[px] ,screen size ki adjust and resize avvadu.To do that we need to set the width of the video1 and video2 to auto
+        and set the width of the thumbnail to 100% so that it will adjust to the screen size.Initially we set it but grid loki velthe 
+        external ga dic width display ievevi no need grid will have it all [so that we are using] */
+        .thumbnail {
+            width: 100%;
+            /* 100% of the container space */
+        }
+        
+        .video-preview {
+            /* Not only using inline block need to adjsut widths too as they occupy entire area need to reduce width */
+            /* display : inline-block;
+            width:300px;
+             vertical-align: top;
+             margin-right: 20px;*/
+            width: 100%;
+
+        }       
+        
+        .thumbnail-row {
+            margin-bottom: 8px;
+            position:relative;
+        }
+
+        .video-info-grid {
+            display: grid;
+            grid-template-columns: 50px 1fr;
+        }
+
+        .profile-picture {
+            /* 100% ,takes the container space fully as it has */
+            width:36px;
+            /* otherwise it will overflow into the video-info block as img takes its deafult size*/
+            border-radius: 40px;
+
+        }
+
+        .video-title {
+            /* As p get default margin and when vertical align top img is top and p has margin so set that */
+            margin-top: 0px;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+            margin-bottom: 10px;
+        }
+
+        .video-author,
+        .video-stat {
+            font-size: 12px;
+            color: rgb(96, 96, 96);
+        }
+
+        .video-author {
+            margin-bottom: 4px;
+        }
+
+        /* Before for video preview we set width for video-preview and image  the reason why auto resize is not happening */
+        .Videos-Grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            column-gap: 16px;
+            row-gap: 50px;
+        }
+
+        /* mana youtube clone responsive ga undataniki
+        screen size ki taggattu no of videos undatam */
+        /* kinda dani ardham  max 600px width varaku aithe 2 videos ani */
+        @media (max-width: 750px)
+        {
+            .Videos-Grid
+            {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(min-width: 751px) and (max-width:999px)
+        {
+            .Videos-Grid
+            {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+        /* 1000 above ki 4 videos display cheyali */
+        @media (min-width:1000px)
+        {
+            .Videos-Grid
+            {
+                grid-template-columns: 1fr 1fr 1fr 1fr;
+            }
+        }
+
+        
+  /* timeline naku img medha kavali thumbnail ni reltive cheyyali but 
+  adhi img contianer dani medha emi pettalem so thumbnail row ni 
+  relative chestam */
+        .video-time
+        {
+            background-color:black ;
+            color: white;
+            position: absolute;
+            bottom: 8px;
+            right: 5px;
+            font-size: 12px;
+            font-weight:550;
+            padding:4px;
+            /* top right bottom left -4 values aithe
+            2 values- vertical horizontal  */
+            border-radius:2px;
+        }
